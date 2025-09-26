@@ -1,0 +1,95 @@
+Last login: Fri Sep 26 19:36:26 on console
+gangadhar@Gangadhar-MacBook-Pro ~ % brew install telnet
+
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+Updated 2 taps (homebrew/core and homebrew/cask).
+==> New Formulae
+atomic_queue: C++14 lock-free queues
+doge: Command-line DNS client
+fastmcp: Fast, Pythonic way to build MCP servers and clients
+libcpucycles: Microlibrary for counting CPU cycles
+libpq@17: Postgres C API library
+lue-reader: Terminal eBook reader with text-to-speech and multi-format support
+mcp-server-chart: MCP with 25+ @antvis charts for visualization, generation, and analysis
+msedit: Simple text editor with clickable interface
+nanobot: Build MCP Agents
+postgresql@18: Object-relational database system
+wuppiefuzz: Coverage-guided REST API fuzzer developed on top of LibAFL
+zuban: Python language server and type checker, written in Rust
+
+You have 7 outdated formulae installed.
+
+==> Fetching downloads for: telnet
+==> Downloading https://ghcr.io/v2/homebrew/core/telnet/manifests/306
+##################################################################################################################################################################################################### 100.0%
+==> Fetching telnet
+==> Downloading https://ghcr.io/v2/homebrew/core/telnet/blobs/sha256:a5314fd7135b21e32772b3d96751829e521453a429ab6b734fefbc99b4c94446
+##################################################################################################################################################################################################### 100.0%
+==> Pouring telnet--306.arm64_sequoia.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/telnet/306: 5 files, 207KB
+==> Running `brew cleanup telnet`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> No outdated dependents to upgrade!
+gangadhar@Gangadhar-MacBook-Pro ~ % sudo pfctl -s info
+
+Password:
+No ALTQ support in kernel
+ALTQ related functions disabled
+Status: Enabled for 0 days 00:05:29           Debug: Urgent
+
+State Table                          Total             Rate
+  current entries                        0               
+  searches                            1702            5.2/s
+  inserts                                0            0.0/s
+  removals                               0            0.0/s
+Counters
+  match                               1386            4.2/s
+  bad-offset                             0            0.0/s
+  fragment                               0            0.0/s
+  short                                  0            0.0/s
+  normalize                              0            0.0/s
+  memory                                 0            0.0/s
+  bad-timestamp                          0            0.0/s
+  congestion                             0            0.0/s
+  ip-option                              0            0.0/s
+  proto-cksum                            0            0.0/s
+  state-mismatch                         0            0.0/s
+  state-insert                           0            0.0/s
+  state-limit                            0            0.0/s
+  src-limit                              0            0.0/s
+  synproxy                               0            0.0/s
+  dummynet                               0            0.0/s
+  invalid-port                           0            0.0/s
+gangadhar@Gangadhar-MacBook-Pro ~ % sudo nano /etc/pf-blocktelnet.conf
+
+gangadhar@Gangadhar-MacBook-Pro ~ % sudo pfctl -f /etc/pf-blocktelnet.conf
+sudo pfctl -e
+
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+See /etc/pf.conf for further details.
+
+No ALTQ support in kernel
+ALTQ related functions disabled
+No ALTQ support in kernel
+ALTQ related functions disabled
+pfctl: pf already enabled
+gangadhar@Gangadhar-MacBook-Pro ~ % telnet localhost 23   # Should fail
+ssh localhost          # Should succeed
+
+usage: telnet [-4] [-6] [-8] [-E] [-K] [-L] [-N] [-S tos] [-X atype] [-c] [-d]
+	[-e char] [-k realm] [-l user] [-f/-F] [-n tracefile] [-r] [-s src_addr] [-u] [-P policy] [host-name [port]]
+ssh: connect to host localhost port 22: Connection refused
+gangadhar@Gangadhar-MacBook-Pro ~ % sudo pfctl -f /etc/pf.conf
+
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+See /etc/pf.conf for further details.
+
+No ALTQ support in kernel
+ALTQ related functions disabled
+gangadhar@Gangadhar-MacBook-Pro ~ % 
